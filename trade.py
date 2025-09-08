@@ -4,13 +4,12 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# ➤ Set plot style
 sns.set(style="whitegrid")
 plt.rcParams['figure.figsize'] = (10, 6)
 
-# ================================
+
 # 1️⃣ Load the datasets
-# ================================
+
 
 # File paths 
 trader_file = r'C:\Users\darshan\Downloads\historical_data.csv'
@@ -26,18 +25,18 @@ print("\nReading sentiment data...")
 sentiment_data = pd.read_csv(sentiment_file)
 print("Sentiment data columns:", sentiment_data.columns)
 
-# ================================
-# 2️⃣ Data Cleaning and Preprocessing
-# ================================
 
-# ➤ Convert 'Timestamp IST' in trader data to datetime, extract 'date'
+# 2️⃣ Data Cleaning and Preprocessing
+
+
+# Convert 'Timestamp IST' in trader data to datetime, extract 'date'
 trader_data['Timestamp IST'] = pd.to_datetime(trader_data['Timestamp IST'], errors='coerce')
 trader_data['date'] = trader_data['Timestamp IST'].dt.date
 
-# ➤ Convert 'date' in sentiment data to datetime
+#  Convert 'date' in sentiment data to datetime
 sentiment_data['date'] = pd.to_datetime(sentiment_data['date'], errors='coerce').dt.date
 
-# ➤ Convert relevant columns to numeric
+#  Convert relevant columns to numeric
 trader_data['Execution Price'] = pd.to_numeric(trader_data['Execution Price'], errors='coerce')
 trader_data['Size Tokens'] = pd.to_numeric(trader_data['Size Tokens'], errors='coerce')
 trader_data['Closed PnL'] = pd.to_numeric(trader_data['Closed PnL'], errors='coerce')
